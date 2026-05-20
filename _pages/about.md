@@ -6,7 +6,7 @@ subtitle: Undergraduate student in mathematics at USTC. 3D vision, computer grap
 
 profile:
   align: right
-  image: hgl.jpg
+  image: hgl.png
   image_circular: true # crops the image to make it circular
   more_info: >
     <p><strong>Guangli Hu</strong></p>
