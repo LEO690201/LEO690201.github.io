@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -6,6 +7,8 @@
     <title>科研助手 - Research Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- 引入 localForage，用于解决 localStorage 5MB 容量限制问题，实现近乎无限量的本地存储 -->
+    <script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
     <style>
         @import url('https://fonts.fontsource.org/roboto');
 
@@ -477,22 +480,56 @@
             websites: {}
         };
 
-        let appData = JSON.parse(localStorage.getItem('researchTrackerData')) || JSON.parse(JSON.stringify(defaultData));
-        
-        const savedStates = localStorage.getItem('researchTrackerExpanded');
-        if (savedStates) {
-            expandedStates = JSON.parse(savedStates);
-        }
+        let appData = JSON.parse(JSON.stringify(defaultData));
+        let columnWidths = JSON.parse(JSON.stringify(defaultData.columnWidths));
 
-        let columnWidths = appData.columnWidths || JSON.parse(JSON.stringify(defaultData.columnWidths));
+        async function initData() {
+            try {
+                // 加载展开状态
+                const savedStates = await localforage.getItem('researchTrackerExpanded');
+                if (savedStates) {
+                    expandedStates = JSON.parse(savedStates);
+                } else {
+                    const oldStates = localStorage.getItem('researchTrackerExpanded');
+                    if (oldStates) {
+                        expandedStates = JSON.parse(oldStates);
+                        localforage.setItem('researchTrackerExpanded', oldStates);
+                    }
+                }
+
+                // 加载主要数据
+                const savedData = await localforage.getItem('researchTrackerData');
+                if (savedData) {
+                    appData = JSON.parse(savedData);
+                } else {
+                    // 尝试从 localStorage 迁移旧数据
+                    const oldData = localStorage.getItem('researchTrackerData');
+                    if (oldData) {
+                        appData = JSON.parse(oldData);
+                        localforage.setItem('researchTrackerData', oldData);
+                    }
+                }
+                
+                columnWidths = appData.columnWidths || JSON.parse(JSON.stringify(defaultData.columnWidths));
+                refreshAll();
+            } catch (err) {
+                console.error("加载数据失败:", err);
+                refreshAll();
+            }
+        }
 
         function saveData() {
             appData.columnWidths = columnWidths;
-            localStorage.setItem('researchTrackerData', JSON.stringify(appData));
+            localforage.setItem('researchTrackerData', JSON.stringify(appData)).catch(function(err) {
+                console.error("保存数据失败", err);
+                alert("保存失败，可能存储设备空间不足。");
+            });
         }
 
         function saveExpandedStates() {
-            localStorage.setItem('researchTrackerExpanded', JSON.stringify(expandedStates));
+            localforage.setItem('researchTrackerExpanded', JSON.stringify(expandedStates)).catch(function(err) {
+                console.error("保存状态失败", err);
+            });
         }
 
         function switchTab(tabName) {
@@ -1046,6 +1083,8 @@
                 expandedStates = { modules: {}, ideas: {}, papers: {}, websites: {} };
                 saveData();
                 saveExpandedStates();
+                localStorage.removeItem('researchTrackerData');
+                localStorage.removeItem('researchTrackerExpanded');
                 refreshAll();
             }
         }
@@ -1092,7 +1131,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            refreshAll();
+            initData();
         });
     </script>
 </body>
