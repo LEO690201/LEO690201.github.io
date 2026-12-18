@@ -10,7 +10,7 @@
           <table class="table table-sm table-borderless">
             {% for item in news %}
               <tr>
-                <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
+                <th scope="row" style="width: 20%">{{ item.date | date: '%Y年%-m月' }}</th>
                 <td>
                   {% if item.inline %}
                     {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
@@ -52,7 +52,7 @@
         <table class="table table-sm table-borderless">
           {% for item in news %}
             <tr>
-              <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
+              <th scope="row" style="width: 20%">{{ item.date | date: '%Y年%-m月' }}</th>
               <td>
                 {% if item.inline %}
                   {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>projects | Guangli Hu</title>
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+    body { padding-top:56px; }
+    .project-card { display:block; height:100%; color:inherit; text-decoration:none; }
+    .project-card:hover { color:inherit; text-decoration:none; }
+    .card { height:100%; background:var(--global-card-bg-color); transition:transform .15s ease, box-shadow .15s ease; }
+    .card:hover { transform:translateY(-3px); box-shadow:0 5px 18px rgba(47,38,31,.16); }
+    .nav-tool { border:0; background:transparent; color:var(--global-text-color); padding:.5rem 0 .5rem .75rem; cursor:pointer; }
+    #search-panel { display:none; position:fixed; top:56px; right:1rem; z-index:1100; padding:.6rem; background:var(--global-bg-color); border:1px solid var(--global-divider-color); } #search-input { width:220px; padding:.35rem .5rem; color:var(--global-text-color); background:var(--global-card-bg-color); border:1px solid var(--global-divider-color); }
+    html[data-theme="dark"] .navbar-light .navbar-brand, html[data-theme="dark"] .navbar-light .navbar-nav .nav-link, html[data-theme="dark"] .nav-tool, html[data-theme="dark"] .post-title, html[data-theme="dark"] .post-description { color:var(--global-text-color); } html[data-theme="dark"] .navbar-light .navbar-nav .nav-link.active, html[data-theme="dark"] .navbar-light .navbar-nav .nav-item.active>.nav-link { color:var(--global-theme-color)!important; } .navbar .navbar-nav .nav-link { font-weight:400; } .navbar .navbar-nav .nav-link.active { font-weight:bolder; }
+    html[data-theme="dark"] { --global-theme-color:#2698ba; --global-hover-color:#2698ba; }
+    .navbar-light .navbar-nav .nav-link.active { color:var(--global-theme-color) !important; }
+  </style>
+</head>
+<body class="fixed-top-nav">
+  <nav class="navbar navbar-light navbar-expand-sm fixed-top"><div class="container"><a class="navbar-brand title font-weight-lighter" href="../index.html">Guangli Hu</a><div class="navbar-nav ml-auto"><a class="nav-link" href="../index.html">about</a><a class="nav-link" href="../publications/index.html">publications</a><a class="nav-link active" href="index.html">projects</a><a class="nav-link" href="../cv/index.html">cv</a><button class="nav-tool" id="search-button" type="button" title="Search" onclick="openSiteSearch()">ctrl k <i class="ti ti-search"></i></button><button class="nav-tool" id="theme-toggle" type="button" title="Change theme"><i class="ti ti-sun-moon"></i></button></div></div></nav>
+  <main class="container mt-5"><div class="post"><header class="post-header"><h1 class="post-title">projects</h1><p class="post-description">Side projects, prototypes, and small things built for practice.</p></header><article><p>No projects yet.</p></article></div></main>
+</body>
+<ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys>
+<script type="module" src="../assets/js/search/ninja-keys.min.js"></script>
+<script>function openSiteSearch(){document.querySelector('ninja-keys').open();}document.querySelector('ninja-keys').data=[{id:'about',title:'About',section:'Navigation',handler:function(){location.href='../index.html';}},{id:'publications',title:'Publications',section:'Navigation',handler:function(){location.href='../publications/index.html';}},{id:'projects',title:'Projects',section:'Navigation',handler:function(){location.href='index.html';}},{id:'cv',title:'CV',section:'Navigation',handler:function(){location.href='../cv/index.html';}}];</script>
+<script>if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}function toggleSearch(){var p=document.getElementById('search-panel');p.style.display=p.style.display==='block'?'none':'block';if(p.style.display==='block')document.getElementById('search-input').focus();}function runSearch(){var q=document.getElementById('search-input').value.trim();if(!q)return;var found=document.body.innerText.toLowerCase().indexOf(q.toLowerCase())>=0;if(found&&window.find)window.find(q);else window.alert(found?'Found: '+q:'Not found: '+q);}document.getElementById('theme-toggle').addEventListener('click',function(){var dark=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.setAttribute('data-theme',dark?'light':'dark');localStorage.setItem('theme',dark?'light':'dark');});</script>
+</html>
