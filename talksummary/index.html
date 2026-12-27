@@ -1,202 +1,229 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TalkSummary</title>
-  <meta name="description" content="TalkSummary: Less Time, Same Meaning for Talking Video Summarization.">
-  <meta name="citation_title" content="TalkSummary: Less Time, Same Meaning for Talking Video Summarization">
-  <meta name="citation_author" content="Hu, Guangli">
-  <meta name="citation_author" content="Xiao, Yayun">
-  <meta name="citation_author" content="Guo, Yudong">
-  <meta name="citation_author" content="Zhang, Juyong">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TalkSummary | Guangli Hu</title>
+<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+body{padding-top:56px;background:#fff!important;color:#111}.container{max-width:1100px}.hero{text-align:center;width:100%;padding:3rem 0 2rem}.hero h1{font-size:clamp(1.85rem,4.5vw,3.2rem);line-height:1.2}.authors{margin-bottom:1.5rem;font-size:clamp(1.2rem,2vw,1.5rem)}.authors a{color:#b85f43}.venue strong{color:#d97757;font-weight:700}.report-content{max-width:920px;margin:0 auto 5rem;font-size:1.05rem;line-height:1.72}.report-content h1{margin:3.5rem 0 1.2rem;font-size:2rem;line-height:1.25}.report-content h2{margin:2.6rem 0 1rem;font-size:1.5rem;line-height:1.3}.report-content h3{margin:2rem 0 .8rem;font-size:1.2rem;line-height:1.35}.report-content p{margin:0 0 1rem}.report-content ul{margin:0 0 1.4rem}.report-content img{display:block;max-width:100%;height:auto;margin:1.6rem auto .5rem}.report-content .report-figure{margin:2rem auto}.report-content figcaption{text-align:center;color:#666;font-size:.9rem}.report-content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:.9rem;margin:1.5rem auto}.report-content th,.report-content td{padding:.35rem .55rem;border-bottom:1px solid #ddd;white-space:nowrap}.report-content .math.display{display:block;overflow:auto;margin:.8rem 0}.report-content a{color:#b85f43}.report-content .citation{display:none}
+</style>
 </head>
 <body>
-  <main>
-    <section class="hero-section">
-      <div class="container narrow">
-        <p class="venue">2026 May</p>
-        <h1>TalkSummary: Less Time, Same Meaning for Talking Video Summarization</h1>
+<main class="container mt-5">
+<section class="hero">
+<p class="venue">2026 May · Technical report</p>
+<h1><strong>TalkSummary</strong>: Less Time, Same Meaning for Talking Video Summarization</h1>
+<p class="authors"><a href="https://yayun-xiao.github.io/" target="_blank"><strong>Yayun Xiao</strong></a><sup>*</sup>, and <a href="../index.html">Guangli Hu</a><sup>*</sup></p>
+<p>University of Science and Technology of China</p>
+</section>
+<div class="report-content">
 
-        <div class="authors" aria-label="Authors">
-          <a href="https://leo690201.github.io" target="_blank" rel="noopener noreferrer">Guangli Hu<sup>*</sup></a>
-          <span>Yayun Xiao<sup>*</sup></span>
-          <span>Yudong Guo</span>
-          <span>Juyong Zhang<sup>&dagger;</sup></span>
-        </div>
-        <p class="affiliation">University of Science and Technology of China</p>
-        <p class="notes"><sup>*</sup> Equal contribution. <sup>&dagger;</sup> Corresponding author.</p>
-
-        <div class="link-buttons" aria-label="Project links">
-          <span class="project-button disabled">Paper Coming Soon</span>
-          <span class="project-button disabled">Code Coming Soon</span>
-          <a class="project-button" href="#videos">Video</a>
-          <a class="project-button" href="#bibtex">BibTeX</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="teaser-section">
-      <div class="container">
-        <figure class="paper-figure teaser">
-          <img src="assets/figures/teaser.png" alt="TalkSummary teaser overview">
-          <figcaption>
-            TalkSummary condenses long-form talking-head videos by preserving semantic anchors, multimodal affective trajectories, and digital-human performance continuity.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="videos" class="section">
-      <div class="container">
-        <h2>Demo Video and Comparisons</h2>
-        <p class="section-lead">
-          Demo and comparison videos are under preparation. The slots below are reserved for the main result video and related visual comparisons.
-        </p>
-        <div class="video-grid">
-          <article class="video-slot main-video">
-            <div class="video-box">
-              <span class="play-icon" aria-hidden="true"></span>
-              <div>
-                <h3>Main demo video</h3>
-                <p>Coming soon</p>
-              </div>
-            </div>
-          </article>
-          <article class="video-slot">
-            <div class="video-box">
-              <span class="play-icon" aria-hidden="true"></span>
-              <div>
-                <h3>Baseline comparison</h3>
-                <p>Coming soon</p>
-              </div>
-            </div>
-          </article>
-          <article class="video-slot">
-            <div class="video-box">
-              <span class="play-icon" aria-hidden="true"></span>
-              <div>
-                <h3>Ablation study</h3>
-                <p>Coming soon</p>
-              </div>
-            </div>
-          </article>
-          <article class="video-slot">
-            <div class="video-box">
-              <span class="play-icon" aria-hidden="true"></span>
-              <div>
-                <h3>Digital human rendering</h3>
-                <p>Coming soon</p>
-              </div>
-            </div>
-          </article>
-          <article class="video-slot">
-            <div class="video-box">
-              <span class="play-icon" aria-hidden="true"></span>
-              <div>
-                <h3>Emotion trajectory</h3>
-                <p>Coming soon</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="abstract" class="section white-section">
-      <div class="container narrow">
-        <h2>Abstract</h2>
-        <p>
-          Long-form talking-head footage, including lectures, keynotes, interviews, and instructional content, carries dense knowledge, presentation rhythm, and affective trajectories expressed through speech prosody, facial dynamics, and body motion, yet is increasingly consumed in short-form formats.
-        </p>
-        <p>
-          We define long-form talking-head condensation as reducing duration while preserving linguistic content, affective trajectory, and on-camera performance continuity, so the source video's information and affective expression can be conveyed in less time. Existing text summarization and jump-cut summarization methods address only one side of this problem, while recent talking-head and digital-human synthesis methods do not directly solve interval selection, affect propagation, or cross-segment continuity.
-        </p>
-        <p>
-          We present TalkSummary, a multimodal condensation-and-re-synthesis framework that renders long-form speech into a shorter, performance-preserving talking-head video under a user-specified compression ratio. TalkSummary segments the source by multimodal affective divergence, allocates compression budget with keyword priors and segment-level importance, predicts compressed transcripts and animation-ready Affective Control Packages, and drives voice, body motion, and lip synchronization with temporal smoothing.
-        </p>
-      </div>
-    </section>
-
-    <section id="method" class="section">
-      <div class="container">
-        <h2>Method</h2>
-        <figure class="paper-figure">
-          <img src="assets/figures/pipeline.png" alt="TalkSummary framework pipeline">
-          <figcaption>
-            Overview of the TalkSummary framework: upstream multimodal affective divergence clustering and dual-head omnimodal compression are connected to downstream emotion-conditioned motion generation and high-fidelity lip synchronization.
-          </figcaption>
-        </figure>
-
-        <div class="method-cards">
-          <article>
-            <h3>Multimodal affective distillation</h3>
-            <p>Text, audio, and visual channels are aligned to estimate semantic importance and affective dynamics across sentence-level segments.</p>
-          </article>
-          <article>
-            <h3>Budget-aware condensation</h3>
-            <p>Dynamic programming allocates the target compression budget while retaining keyword priors and high-importance affective anchors.</p>
-          </article>
-          <article>
-            <h3>Digital human re-synthesis</h3>
-            <p>ACP signals guide voice cloning, emotion-conditioned body motion, lip synchronization, and boundary smoothing for continuous output video.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="figures" class="section white-section">
-      <div class="container">
-        <h2>Paper Figures</h2>
-        <div class="figure-grid">
-          <figure class="paper-figure">
-            <img src="assets/figures/acp-continue.png" alt="Affective control package and temporal blending">
-            <figcaption>Structured affective control and cross-segment temporal blending.</figcaption>
-          </figure>
-          <figure class="paper-figure">
-            <img src="assets/figures/tango.png" alt="Emotion-conditioned motion graph search">
-            <figcaption>Emotion-conditioned motion graph search for expressive gesture synthesis.</figcaption>
-          </figure>
-          <figure class="paper-figure wide">
-            <img src="assets/figures/five-panel-overview.png" alt="Affective trajectory preservation comparison">
-            <figcaption>Affective trajectory preservation across full method, global compression, no smoothing, and model ablations.</figcaption>
-          </figure>
-          <figure class="paper-figure">
-            <img src="assets/figures/omni2.png" alt="Dual-head omnimodal output structure">
-            <figcaption>Dual-head output structure for compressed transcript and continuous affective controls.</figcaption>
-          </figure>
-          <figure class="paper-figure">
-            <img src="assets/figures/ui.png" alt="TalkSummary interface illustration">
-            <figcaption>Interface and result visualization prepared for the project.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="resources" class="section">
-      <div class="container narrow">
-        <h2>Resources</h2>
-        <div class="resource-list">
-          <div>
-            <h3>Paper</h3>
-            <p>Coming soon</p>
-          </div>
-          <div>
-            <h3>Code</h3>
-            <p>Coming soon</p>
-          </div>
-          <div id="bibtex">
-            <h3>Citation</h3>
-            <pre><code>Coming soon</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>This website follows the structure of a standard academic project page. Project materials will be released after the submission is ready.</p>
-  </footer>
+<div class="report-figure">
+<p><img src="assets/figures/teaser.png" alt="TalkSummary figure"></p>
+</div>
+<h1 id="introduction">Introduction</h1>
+<p>In the contemporary digital era, long-form talking-head videos (e.g., speeches, conferences, and interviews) carry dense knowledge and delivery rhythm, yet their growth conflicts with short-form consumption, making duration reduction under user-specified compression ratios a practical need.</p>
+<p>However, the key signal of talking-head videos is not only linguistic content: affective tension is jointly expressed through prosody, facial micro-expressions, and gesture , creating an inherent conflict between being shorter and preserving the same meaning and affect.</p>
+<p>Prior work on duration reduction broadly proceeds along two directions. One family is video summarization and keyshot selection, which emphasizes what to keep, but often optimizes visual saliency or coarse semantics and can overlook affective trajectories across non-verbal channels in talking-head scenarios . The other family is transcript-based interactive editing and jump-cut concealment, which emphasizes how to cut . Yet these methods typically assume editorial intent is given and mainly optimize local visual/lip continuity; they do not unify global semantic-and-affective anchor preservation and cross-segment affect propagation under a target compression ratio.</p>
+<p>Meanwhile, recent talking-head synthesis and lip-sync models (e.g., MakeItTalk , SadTalker , LatentSync , and Wav2Lip ) enable re-synthesis, but they rely on stable, controllable, and semantically aligned conditioning signals, and do not directly solve segment selection and cross-segment temporal consistency. This exposes a key gap under aggressive compression: as recognized in fundamental multimodal representation learning surveys, there is no learnable alignment interface between discrete semantic condensation and continuous performance signals .</p>
+<p>We therefore restate the problem as a graphics task: alongside semantic distillation, we explicitly model cross-modal affective control alignment and suppress kinematic and appearance discontinuities introduced by segment concatenation. We present TalkSummary, a multimodal condensation-and-re-synthesis framework: upstream, we segment via multimodal affective divergence and allocate a compression budget using dynamic programming guided by keyword priors and segment importance, thereby enforcing semantic and affective anchors in what to keep. To provide downstream synthesis with continuous and controllable driving signals, we build weak-label teacher-mode data and fine-tune a dual-head omnimodal model (based on Qwen-Omni ) to jointly predict compressed transcripts and an animation-ready continuous Affective Control Package (ACP). Downstream, we map ACP to zero-shot voice cloning, emotion-conditioned motion synthesis (built on a lightly modified TANGO-style architecture ) and high-fidelity lip synchronization (e.g., LatentSync ), and apply cross-segment temporal smoothing to suppress abrupt transitions, jointly addressing how to cut and how to re-synthesize. Our experiments validate this chain at four levels: semantic retention of text (BERTScore /ROUGE-L  and QA retention ), affective-trajectory preservation (five-panel comparisons), motion/lip alignment and beat consistency, and ablation on emotion-conditioned motion retrieval.</p>
+<p>Our contributions are outlined below:</p>
+<ul>
+<li><p>We present TalkSummary, which unifies semantic condensation and performance re-synthesis under a user-specified compression ratio, aiming to shorten duration while preserving core semantics and multimodal affective trajectories.</p></li>
+<li><p>We introduce an upstream strategy that segments videos via multimodal affective divergence and allocates compression budgets using dynamic programming guided by keyword priors and segment importance, enforcing semantic/affective anchors while producing executable continuous control signals (ACP).</p></li>
+<li><p>We provide a downstream modular synthesis and evaluation pipeline that maps ACP to voice cloning, emotion-conditioned motion graph search (with an affective energy-matching term that aligns target motion intensity with candidate node energy, combined with cross-segment pose propagation and graph-level stitching), and high-fidelity lip-sync with cross-segment smoothing, and validate effectiveness via semantic retention, affective-trajectory fidelity, and motion/lip alignment metrics.</p></li>
+</ul>
+<h1 id="related-work">Related Work</h1>
+<h2 id="video-editing-and-condensation">Video Editing and Condensation</h2>
+<p>Traditional video editing and summarization systems often operate under divergent goals. Video summarization predominantly extracts keyframes or segments to maximize visual representativeness . Conversely, transcript-based editing systems  provide intuitive text-driven interfaces for manipulating speech footage. While these interfaces excel at making discontinuous cuts watchable through transition masking, they fundamentally treat the video as a sequence of rigid clips. In talking-head scenarios, where affective delivery builds up continuously across sentences, neither purely visual summarization nor transcript-based jump-cutting explicitly preserves the overarching multimodal emotion trajectories under aggressive duration reduction.</p>
+<h2 id="multimodal-affective-understanding">Multimodal Affective Understanding</h2>
+<p>Capturing these complex emotional nuances requires synchronized analysis across text, acoustic, and visual channels. Existing toolkits (e.g., WhisperX , OpenSMILE , Emotion2Vec , OpenFace , Py-Feat ) and large-scale datasets  provide robust isolated features. However, the quality of these modality-specific extraction tools is far from uniform: text-based emotion classifiers perform reliably on well-formed utterances but degrade on colloquial, elliptical, or ambiguous expressions; acoustic features are highly sensitive to background noise and recording conditions; visual modality suffers from occlusion, illumination, and head-pose variations, causing substantial fluctuations in facial action unit detection confidence. This inter-modal quality asymmetry implies that naive concatenation or equal-weight fusion would introduce noise-dominated biases, motivating a quality-aware dynamic fusion mechanism—precisely the rationale behind our Gated Late Fusion design in the method. More recently, omnimodal foundation models like Qwen2.5-Omni , OpenOmni , and NExT-GPT  have shown immense potential for end-to-end multi-sensory reasoning. Despite their holistic understanding, these general-purpose models are not inherently trained to emit the dense, temporally-aligned, and structured control signals required for high-fidelity computer graphics tasks. Consequently, there remains a disconnect between high-level emotional comprehension and the precise control vectors needed to drive downstream animation.</p>
+<h2 id="emotion-driven-digital-human-animation">Emotion-Driven Digital Human Animation</h2>
+<p>On the graphics end, remarkable progress has been made in audio-driven synthesis. Modern lip-synchronization frameworks (e.g., LatentSync , VideoReTalking , TalkLip , PC-AVS ) achieve high articulatory accuracy, while frameworks like TANGO  and Audio2Gestures  synthesize plausible body motions. Essentially, these systems function as powerful rendering engines; however, their expressiveness is bottlenecked by the quality of the conditioning signals they receive. When fed aggressively condensed and stitched audio, they inevitably produce disjointed or emotionally flat animations. Our work bridges this exact gap by providing a unified, affectively continuous control package (ACP) that steers these underlying generation engines seamlessly across highly compressed editing boundaries.</p>
+<h1 id="method">Method</h1>
+<h2 id="overview">Overview</h2>
+<p>Given a target compression rate and a lengthy input video, our proposed TalkSummary framework comprises three main functional modules: 1) the upstream multimodal weak-label teacher-mode dataset construction pipeline; 2) the upstream end-to-end multimodal control signal and semantic extraction layer; and 3) the downstream emotion-driven digital human rendering and animation layer, as illustrated in the Figure <a href="#fig:pipeline" data-reference-type="ref" data-reference="fig:pipeline">[fig:pipeline]</a>.</p>
+<div class="report-figure">
+<p><img src="assets/figures/pipeline.png" alt="TalkSummary figure"></p>
+</div>
+<h2 id="upstream-multimodal-affective-distillation-and-condensation">Upstream: Multimodal Affective Distillation and Condensation</h2>
+<p>The upstream processing aims to distill not only textual semantic summaries from lengthy speech videos but also highly synchronized multimodal Affective Control Packages (ACPs).</p>
+<h3 id="multimodal-affective-feature-extraction-and-alignment">Multimodal Affective Feature Extraction and Alignment</h3>
+<p>We first extract affective feature encoded representations independently at the sentence level across modalities, providing the foundation for subsequent segment division and fusion. For textual information, WhisperX provides timestamped alignment , while a RoBERTa-class emotion classifier produces sentence-level distributions . Acoustic branches extract functional descriptors (such as <span class="math inline"><em>F</em><sub>0</sub></span>, loudness, jitter) via OpenSMILE  to estimate valence, arousal, and emotional intensity. In parallel, the visual branch employs OpenFace  to capture facial Action Units (AUs). The explicit data from all three modalities are uniformly mapped into a unified vector space featuring 7 core emotion probabilities (neutral, joy, sadness, anger, fear, surprise, disgust), along with Valence, Arousal, and Intensity parameters.</p>
+<p>Each modality-level sentence embedding is explicitly defined as: <span class="math display"><strong>e</strong><sub><em>i</em></sub><sup><em>m</em></sup> = [<em>p</em><sub>neu</sub>, <em>p</em><sub>joy</sub>, <em>p</em><sub>sad</sub>, <em>p</em><sub>ang</sub>, <em>p</em><sub>fear</sub>, <em>p</em><sub>sur</sub>, <em>p</em><sub>dis</sub>, <em>v</em>, <em>a</em>, <em>s</em>, <em>q</em>, <em>c</em>] ∈ ℝ<sup>12</sup></span> where <span class="math inline"><em>m</em> ∈ {<em>t</em>, <em>a</em>, <em>f</em>}</span> denotes text/audio/face, <span class="math inline"><em>v</em></span> is valence, <span class="math inline"><em>a</em></span> is arousal, <span class="math inline"><em>s</em></span> is intensity, <span class="math inline"><em>q</em></span> is quality, and <span class="math inline"><em>c</em></span> is confidence.</p>
+<h3 id="multimodal-affective-dispersion-measurement-and-segment-division">Multimodal Affective Dispersion Measurement and Segment Division</h3>
+<p>Having obtained per-sentence affective features across modalities, we propose a segment division method based on multimodal affective dispersion. We combine the previously extracted textual emotion, acoustic prosody, and semantic features to jointly compute the boundary score between adjacent sentences.</p>
+<p>For the textual modality, we employ the Jensen-Shannon divergence <span class="math inline"><em>D</em><sub><em>J</em><em>S</em></sub></span>   to quantify the discrepancy between the emotional probability distributions <span class="math inline"><em>p</em></span> and <span class="math inline"><em>q</em></span> of adjacent sentences: <span class="math display">$$D_{\text{JS}}(p \parallel q) = \frac{1}{2} D_{\text{KL}}(p \parallel m) + \frac{1}{2} D_{\text{KL}}(q \parallel m)$$</span> where <span class="math inline">$m = \frac{1}{2}(p + q)$</span>, and <span class="math inline"><em>D</em><sub>KL</sub></span> represents the Kullback-Leibler divergence . The text boundary score is thus defined as <span class="math inline"><em>b</em><sub>text</sub> = <em>D</em><sub>JS</sub>(<em>p</em><sub><em>i</em></sub> ∥ <em>p</em><sub><em>i</em> + 1</sub>)</span>.</p>
+<p>In the audio modality, the boundary score is jointly determined by variations in fundamental frequency <span class="math inline"><em>Δ</em><em>f</em><sub>0</sub></span>, root mean square energy <span class="math inline"><em>Δ</em>RMS</span>, and temporal pauses <span class="math inline"><em>t</em><sub>pause</sub></span>: <span class="math display">$$b_{\text{audio}} = \lambda_1 \sigma\left(\frac{\Delta f_0}{\tau_{f_0}}\right) + \lambda_2 \sigma\left(\frac{\Delta \text{RMS}}{\tau_{\text{RMS}}}\right) + \lambda_3 \sigma\left(\frac{t_{\text{pause}}}{\tau_{\text{pause}}}\right)$$</span> where <span class="math inline"><em>σ</em>( ⋅ )</span> is the sigmoid function, mapping differences non-linearly to the <span class="math inline">[0, 1]</span> range.</p>
+<p>Combining the semantic similarity bound <span class="math inline"><em>b</em><sub>sem</sub></span>, the final integrated boundary score is formulated as (facial evidence is reserved for later segment-level fusion to ensure stability): <span class="math display"><em>b</em><sub>combined</sub> = <em>w</em><sub><em>t</em></sub><em>b</em><sub>text</sub> + <em>w</em><sub><em>a</em></sub><em>b</em><sub>audio</sub> + <em>w</em><sub><em>s</em></sub><em>b</em><sub>sem</sub></span> We utilize binary search to self-adaptively identify the optimal threshold. A clustering detachment occurs when the score exceeds this threshold, ensuring that the consequent segments possess robust internal affective cohesion.</p>
+<h3 id="gated-late-fusion-and-teacher-mode-dataset-construction">Gated Late Fusion and Teacher-Mode Dataset Construction</h3>
+<p>As noted in the related work, the quality of modality-specific extraction tools is far from uniform: text classifiers degrade on colloquial expressions, acoustic features are noise-sensitive, and visual modality suffers from occlusion and illumination variations. This inter-modal quality asymmetry implies that naive equal-weight fusion would introduce noise-dominated biases. We therefore construct a quality-aware feature pool using the CMU-MOSEI dataset  mixed with self-collected human-speech videos, and design a Gated Late Fusion network  that dynamically learns per-modality fusion weights, allowing higher-quality modalities to contribute more to the fused representation.</p>
+<p>For fusion, we first concatenate trimodal vectors and learn gating weights: <span class="math display"><strong>z</strong><sub><em>i</em></sub> = [<strong>e</strong><sub><em>i</em></sub><sup><em>t</em></sup>; <strong>e</strong><sub><em>i</em></sub><sup><em>a</em></sup>; <strong>e</strong><sub><em>i</em></sub><sup><em>f</em></sup>; <em>ϕ</em><sub><em>i</em></sub>],  <strong>g</strong><sub><em>i</em></sub> = softmax(<em>W</em><sub><em>g</em></sub><strong>z</strong><sub><em>i</em></sub>)</span> We then apply quality-aware weighted fusion: <span class="math display"><strong>e</strong><sub><em>i</em></sub><sup>fused</sup> = ∑<sub><em>m</em> ∈ {<em>t</em>, <em>a</em>, <em>f</em>}</sub><em>g</em><sub><em>i</em></sub><sup><em>m</em></sup><strong>e</strong><sub><em>i</em></sub><sup><em>m</em></sup></span></p>
+<h3 id="end-to-end-affective-control-signal-extraction-layer">End-to-End Affective Control Signal Extraction Layer</h3>
+<figure>
+<img src="assets/figures/omni2.png" alt="TalkSummary figure"><figcaption aria-hidden="true">Fine-tuning of the Omnimodal Model. The figure illustrates the LoRA parameter design used during fine-tuning and the dual-head architecture based on Qwen-Omni, where one head generates discrete Affective Control Packages (ACPs) and the other regresses continuous multimodal feature vectors. </figcaption>
+</figure>
+<p>To avoid running the computationally expensive multimodal analysis pipeline during inference, we adopt a Teacher-Student paradigm . The full analytical pipeline serves as the teacher model, whose extracted outputs are organized into a unified Teacher Schema and used as high-quality multimodal pseudo-labels to supervise the student model.</p>
+<p>Within the teacher pipeline, we introduce an adaptive keyword-retention mechanism to preserve essential semantic and affective cues under aggressive compression. The number of retained keywords is jointly determined by three factors: the original segment length (shorter segments retain a higher fraction to avoid fragmentary outputs), the target compression ratio (the strongest keyword constraint is applied near the medium-compression region), and the segment importance weight (more informative segments receive larger budgets). We then use dynamic programming to control segment-level compression rates under the global textual budget, allocating the budget according to each segment’s original word count and importance weight. As a result, more informative segments retain more keywords under high compression, prioritizing key semantic and affective anchors.</p>
+<p>Driven by the omnimodal input sequences parameterized via the Teacher Schema, we fine-tune a Qwen2.5-Omni-7B model as the end-to-end Student , employing LoRA  with DeepSpeed ZeRO-2 . As illustrated in Figure <a href="#fig:omni" data-reference-type="ref" data-reference="fig:omni">1</a>, to handle both discrete semantic symbols and continuous multimodal control features, we extend the native model into a Dual-Head architecture: the first head retains the autoregressive LM head to generate discrete ACP in JSON format; the second head is a custom regression head that directly outputs a 21-dimensional continuous multimodal affective control signal from the model’s deep hidden states: <span class="math display"><strong>v</strong><sub>continuous</sub> = [<strong>v</strong><sub>affect</sub>(3), <strong>v</strong><sub>extrema</sub>(15), <strong>w</strong><sub>fusion</sub>(3)] ∈ ℝ<sup>21</sup>,</span> comprising segment-level V/A/I metrics (3 dim), affective extrema and peak-valley anchors (15 dim), and inherited fusion weights (3 dim), compensating for the dimensionality limitations of sparse text in fine-grained motion control.</p>
+<p>The dual-head fine-tuning is constrained by a joint loss: <span class="math display">$$\begin{split}
+   \mathcal{L}_{\text{total}} = \mathcal{L}_{\text{CE}}(\mathbf{y}_{\text{ACP}} | \mathbf{x}) + s \cdot \Big( &amp; \lambda \mathcal{L}_{\text{SmoothL1}}(\mathbf{v}_{\text{affect}}, \hat{\mathbf{v}}_{\text{affect}}) \\
+   &amp; + \alpha \mathcal{L}_{\text{MSE}}(\mathbf{w}_{\text{fusion}}) + \beta \mathcal{L}_{\text{Cosine}} \Big),
+\end{split}$$</span> where <span class="math inline">ℒ<sub>CE</sub></span> is the standard cross-entropy for discrete ACP generation, <span class="math inline">ℒ<sub>SmoothL1</sub></span> and <span class="math inline">ℒ<sub>MSE</sub></span> constrain continuous affect regression and fusion weights respectively, <span class="math inline">ℒ<sub>Cosine</sub></span> preserves affective trajectory direction consistency, and the signal-quality-aware sample weight <span class="math inline"><em>s</em></span> suppresses backpropagation bias from low-confidence observations. We further introduce a dynamic confidence fallback: the fusion weights output by the regression head are used to normalize and combine per-modality continuous variables, preventing inference failures under extreme modal noise.</p>
+<h2 id="downstream-emotion-driven-rendering-and-animation-layer">Downstream: Emotion-Driven Rendering and Animation Layer</h2>
+<p>The upstream modules decide what should remain in the condensed video and predict how the retained content should be delivered. The downstream layer turns this representation into a renderable performance: it uses ACP as a common control interface for same-speaker speech generation, emotion-conditioned co-speech motion, and frame-level lip synchronization. This design is central to TalkSummary: compression is not treated as a sequence of cuts, but as a generative reconstruction problem in which semantic content, affective trajectory, and audio-visual continuity are preserved jointly.</p>
+<figure>
+<img src="assets/figures/acp-continue.png" alt="TalkSummary figure"><figcaption aria-hidden="true"> Structured affective control and cross-segment temporal blending. Left: the Affective Control Package (ACP) represents condensed semantic segments as continuous Valence/Arousal/Intensity trajectories with affective anchors preserved around compressed boundaries. Right: cross-segment blending smooths pose, expression, and appearance changes across these boundaries, reducing the kinematic and visual discontinuities caused by direct concatenation. </figcaption>
+</figure>
+<h3 id="voice-rendering">Voice Rendering</h3>
+<p>ACP first drives same-speaker speech rendering. The source video provides a speaker timbre reference, and the condensed transcript is generated under ACP-derived valence, arousal, and intensity controls. This keeps the source speaker identity while making the delivery follow the intended affective trajectory of each condensed segment. The voice branch therefore preserves identity and prosody, while the motion and lip-sync branches map the same ACP trajectory into visible performance.</p>
+<h3 id="motion-graph-search">Motion Graph Search</h3>
+<p>For body motion, we use a TANGO-style generator  as a structural motion prior rather than invoking it as a complete solution. The key idea is to convert the continuous ACP trajectory into executable graph-search costs. We first construct a target motion-energy envelope from ACP arousal, intensity, and prosody energy scale:</p>
+<p>To compare this target with candidate motion states, we estimate each graph node’s intrinsic motion energy from adjacent-frame axis-angle pose changes and normalize it with robust percentiles: <span class="math display">$$\begin{gathered}
+  E_{\mathrm{raw}}(N)=
+  \frac{
+  \left\|
+  \boldsymbol{\theta}_{N}^{(t)}
+  -
+  \boldsymbol{\theta}_{N}^{(t-1)}
+  \right\|_2
+  }{\sqrt{D}},\\
+  E_{\mathrm{node}}(N)=
+  \operatorname{clip}\left(
+  \frac{E_{\mathrm{raw}}(N)-P_5}{P_{95}-P_5+\epsilon},0,1
+  \right),
+\end{gathered}$$</span> where <span class="math inline"><em>D</em></span> is the axis-angle pose dimensionality, and <span class="math inline"><em>P</em><sub>5</sub></span> and <span class="math inline"><em>P</em><sub>95</sub></span> are robust percentile bounds of the candidate-node energy distribution. This makes the affective cost compare normalized motion intensity rather than raw rotation magnitude dominated by outlier poses.</p>
+<figure>
+<img src="assets/figures/tango.png" alt="TalkSummary figure"><figcaption aria-hidden="true"> Emotion-conditioned motion graph search. By introducing the target motion energy <span class="math inline"><em>E</em><sub>target</sub></span> as an affective consistency penalty, high-arousal segments solicit more expressive motions, while subdued segments are discouraged from producing unaligned gestures. Pose context and graph stitching further constrain the start of each segment to remain compatible with the terminal motion state of the previous segment. </figcaption>
+</figure>
+<p>More importantly, motion generation for condensed video cannot restart each segment independently. We propagate the terminal pose of the previous segment as pose context for the next segment and reuse the previous graph cache around the boundary as graph-level stitching context. The resulting search objective therefore combines audio-text matching, temporal continuity, loop avoidance, pose-context compatibility, and affective energy matching: <span class="math display">$$\begin{split}
+  \mathcal{C}_{t}(N)=&amp;
+  \mathcal{C}_{\mathrm{audio-text}}(N)
+  +\mathcal{C}_{\mathrm{cont}}(N)
+  +\mathcal{C}_{\mathrm{loop}}(N) \\
+  &amp;+\lambda_{\mathrm{pose}}d_{\mathrm{pose}}(N)
+  +\lambda_{\mathrm{emotion}}
+  \left|
+  E_{\mathrm{target}}^{(t)}
+  -
+  E_{\mathrm{node}}(N)
+  \right|.
+\end{split}$$</span> The emotion term aligns motion energy with the ACP trajectory, while the pose term encourages the next segment to start from a node compatible with the previous terminal pose, with <span class="math inline"><em>d</em><sub><em>p</em><em>o</em><em>s</em><em>e</em></sub>(<em>N</em>) = ∥<strong>θ</strong><sub><em>N</em></sub><sup><em>s</em><em>t</em><em>a</em><em>r</em><em>t</em></sup> − <strong>θ</strong><sub><em>k</em> − 1</sub><sup><em>e</em><em>n</em><em>d</em></sup>∥<sub>2</sub></span>. Graph-level stitching further prevents each condensed segment from restarting at an arbitrary graph root. Thus, the downstream layer is more than a renderer wrapper: it explicitly turns affective compression outputs into controllable motion-selection costs.</p>
+<h3 id="lip-sync-and-composition">Lip Sync and Composition</h3>
+<p>Finally, we compare several lip-sync backbones and adopt LatentSync  as the default module. Since the condensed video is synthesized from multiple segments, directly synchronizing and concatenating each segment can introduce mouth-shape jumps, facial hard cuts, and broken audio context. We therefore use a context-preserving synchronization strategy: before synchronization, the current segment receives short preceding audio context and frozen boundary frames; after synchronization, the auxiliary context is trimmed away, and short visual blending is applied only inside semantic pauses.</p>
+<p>This design keeps blending away from active speech, avoiding corruption of the main lip-sync region while suppressing residual pose, expression, and appearance jumps at boundaries. The visual cross-fade window <span class="math inline"><em>T</em><sub><em>x</em><em>f</em><em>a</em><em>d</em><em>e</em></sub> = min (<em>T</em><sub><em>v</em><em>i</em><em>s</em><em>u</em><em>a</em><em>l</em></sub>, <em>T</em><sub><em>p</em><em>a</em><em>u</em><em>s</em><em>e</em></sub>/2)</span> is applied only inside inserted semantic pauses. Together with pose-context propagation and graph-level stitching in the motion branch, TalkSummary removes redundant content while maintaining speaker identity, expressive gesture energy, mouth articulation, and cross-segment smoothness.</p>
+<h1 id="sec:experiments">Experiments</h1>
+<p>We evaluate TalkSummary at four levels: text-level semantic retention, affective trajectory preservation, downstream motion/lip synchronization, and emotion-conditioned motion retrieval. The goal of our system is not to maximize textual overlap alone, but to balance semantic condensation, affective continuity, and downstream renderability under a user-specified compression ratio. This distinction is important for interpreting the results: a purely transcript-level compressor can achieve strong surface overlap, but it does not provide continuous affective control signals for re-synthesizing a coherent talking-head performance.</p>
+<h2 id="sec:semantic_retention">Semantic Retention of Text Compression</h2>
+<p>We first evaluate the semantic retention of the upstream compression module on CMU-MOSEI with approximately 3000 sentence segments. We report BERTScore , ROUGE-L , and a QA-based retention score inspired by question-answering evaluation protocols . The full model integrates affective segment clustering, dynamic programming budget allocation, and keyword retention, while the ablations remove one component at a time. Global compression directly compresses the full transcript and is included as a strong text-only reference.</p>
+<p>The QA-based Retention Score assesses the preservation of key information by verifying how many generated question-answer pairs can still be correctly answered post-compression. For each source segment, we automatically formulate and test representative questions spanning core event, emotional tone, main subject, causal background, and consequential outcome, providing a comprehensive measure of information completeness under compression.</p>
+<p>Table <a href="#tab:semantic-retention" data-reference-type="ref" data-reference="tab:semantic-retention">[tab:semantic-retention]</a> shows that our method maintains competitive semantic retention under aggressive compression, while the ablated variants degrade substantially. Global compression obtains slightly higher surface-level BERTScore and ROUGE-L F1 because it directly optimizes the full transcript without modeling affective structure or downstream animation constraints. In contrast, TalkSummary is designed to preserve semantic anchors while producing animation-ready Affective Control Packages (ACPs) for downstream rendering. Therefore, we interpret Table <a href="#tab:semantic-retention" data-reference-type="ref" data-reference="tab:semantic-retention">[tab:semantic-retention]</a> as evidence that the proposed compression module maintains usable semantic content while supporting affective and renderable video synthesis, rather than as a claim of maximizing text overlap alone.</p>
+<h2 id="sec:affective_trajectory">Preservation of Affective Trajectories</h2>
+<div class="report-figure">
+<p><img src="assets/figures/five-panel-overview.png" alt="TalkSummary figure"></p>
+</div>
+<p>To intuitively validate the effectiveness of our proposed multimodal affective trajectory preservation scheme, we conduct comparative experiments on individual video samples, extracting affective signals every 3 seconds using the omnimodal model and plotting the resulting curves.</p>
+<p>As illustrated in Figure <a href="#fig:affective-trajectories" data-reference-type="ref" data-reference="fig:affective-trajectories">[fig:affective-trajectories]</a>, we compare across five configurations to demonstrate that our scheme effectively preserves the original affective trajectory rather than performing mere semantic compression.</p>
+<p>The first panel displays the affective curve extracted directly from the original video, serving as the ground-truth reference. The second panel presents the result from our full pipeline (segment clustering-based affective extraction, compression, and smooth concatenation). The resulting trajectory closely matches the original, demonstrating our approach’s effectiveness in preserving both the trend and magnitude of emotional variation. The third panel shows the result of directly compressing the full text without segment clustering before affective extraction. The trajectory diverges substantially from the original, and the emotional fluctuations are significantly flattened. The fourth panel presents the outcome of directly concatenating segment-level affective trajectories without smoothing. Although the overall shape of the trajectory is maintained, several conspicuous discontinuities appear at concatenation boundaries (highlighted with arrows), disrupting temporal continuity. The fifth panel shows the result of extracting affective signals using the omnimodal model without fine-tuning. The curve exhibits almost no discernible fluctuation, confirming that the unfine-tuned model cannot precisely control for affective variations and completely fails to preserve the original emotional dynamics.</p>
+<h2 id="sec:motion_generation_eval">Evaluation of Emotion-Conditioned Motion Generation</h2>
+<p>To validate the effectiveness of our proposed motion generation framework incorporating the emotional target energy-matching constraint, we compare our system (Ours) integrating affective cost retrieval against the original source video and a concatenation baseline built on TANGO  but without our emotional trajectory constraint (Baseline TANGO) in terms of kinematic performance and affective consistency.</p>
+<p>We employ several objective metrics for quantitative evaluation. Audio-Visual Offset (AV-Offset) and the LSE family follow the lip-synchronization evaluation protocol of SyncNet  and Wav2Lip , where LSE-C measures the consistency between generated motions and audio features (higher is better), while LSE-D measures the audiovisual feature distance (lower is better). Beat Alignment Score (BeatAlign) follows prior speech-driven gesture generation works such as StyleGestures  and TANGO to evaluate the alignment between motion rhythm and audio beats.</p>
+<p>Table <a href="#tab:motion-generation" data-reference-type="ref" data-reference="tab:motion-generation">[tab:motion-generation]</a> presents the comparative results. The experiments demonstrate that compared with the ablated version using the foundational TANGO framework or the StyleGestures-based approach, our full model effectively prevents anomalous gesture mappings by applying penalties on affective arousal and motion energy in graph-search trajectories. Consequently, the synthesized videos substantially approximate the original performance’s data distributions across all alignment metrics.</p>
+<h2 id="sec:lambda_ablation">Ablation on Emotion-Conditioned Motion Retrieval</h2>
+<p>We further ablate the emotion-conditioning strength <span class="math inline"><em>λ</em><sub><em>e</em><em>m</em><em>o</em><em>t</em><em>i</em><em>o</em><em>n</em></sub></span> in the motion graph search. The parameter scales the affective energy-matching term: <span class="math inline"><em>C</em><sub><em>t</em><em>o</em><em>t</em><em>a</em><em>l</em></sub>(<em>t</em>, <em>n</em>) = <em>C</em><sub><em>m</em><em>o</em><em>t</em><em>i</em><em>o</em><em>n</em></sub>(<em>t</em>, <em>n</em>) + <em>λ</em><sub><em>e</em><em>m</em><em>o</em><em>t</em><em>i</em><em>o</em><em>n</em></sub>|<em>E</em><sub><em>t</em><em>a</em><em>r</em><em>g</em><em>e</em><em>t</em></sub>(<em>t</em>) − <em>E</em><sub><em>n</em><em>o</em><em>d</em><em>e</em></sub>(<em>n</em>)|</span>. Here <span class="math inline"><em>E</em><sub><em>t</em><em>a</em><em>r</em><em>g</em><em>e</em><em>t</em></sub>(<em>t</em>) = <em>c</em><em>l</em><em>i</em><em>p</em>((0.45<em>a</em><sub><em>t</em></sub> + 0.55<em>I</em><sub><em>t</em></sub>)<em>s</em><sub><em>t</em></sub><sup><em>E</em></sup>, 0, 1)</span> is derived from ACP arousal <span class="math inline"><em>a</em><sub><em>t</em></sub></span>, intensity <span class="math inline"><em>I</em><sub><em>t</em></sub></span>, and prosody energy scale <span class="math inline"><em>s</em><sub><em>t</em></sub><sup><em>E</em></sup></span>, while <span class="math inline"><em>E</em><sub><em>n</em><em>o</em><em>d</em><em>e</em></sub>(<em>n</em>)</span> is the percentile-normalized motion energy of a candidate graph node. When <span class="math inline"><em>λ</em><sub><em>e</em><em>m</em><em>o</em><em>t</em><em>i</em><em>o</em><em>n</em></sub> = 0</span>, retrieval is not biased by the affective energy term. When <span class="math inline"><em>λ</em><sub><em>e</em><em>m</em><em>o</em><em>t</em><em>i</em><em>o</em><em>n</em></sub> = 1</span>, the normalized emotion-energy term is applied with a unit coefficient; its effective contribution still depends on the relative scale of the motion, continuity, and stitching costs.</p>
+<div class="report-table">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline"><em>λ</em></span></th>
+<th style="text-align: right;"><span class="math inline"><em>N</em></span></th>
+<th style="text-align: right;">EAE <span class="math inline">↓</span></th>
+<th style="text-align: right;">DirEAE</th>
+<th style="text-align: right;">NodeE Mean</th>
+<th style="text-align: right;">Jerk <span class="math inline">↓</span></th>
+<th style="text-align: right;">BoundJerk <span class="math inline">↓</span></th>
+<th style="text-align: right;">BeatAlign <span class="math inline">↑</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0.0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.2892</td>
+<td style="text-align: right;">+0.1101</td>
+<td style="text-align: right;">0.3879</td>
+<td style="text-align: right;"><strong>1.0743</strong></td>
+<td style="text-align: right;">1.0973</td>
+<td style="text-align: right;">0.1267</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.1</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.2793</td>
+<td style="text-align: right;">+0.0958</td>
+<td style="text-align: right;">0.4021</td>
+<td style="text-align: right;">1.1043</td>
+<td style="text-align: right;">1.0612</td>
+<td style="text-align: right;">0.1258</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.2</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.2793</td>
+<td style="text-align: right;">+0.0974</td>
+<td style="text-align: right;">0.4006</td>
+<td style="text-align: right;">1.1117</td>
+<td style="text-align: right;">1.1170</td>
+<td style="text-align: right;">0.1505</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.5</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.2687</td>
+<td style="text-align: right;">+0.0896</td>
+<td style="text-align: right;">0.4084</td>
+<td style="text-align: right;">1.1006</td>
+<td style="text-align: right;"><strong>1.0573</strong></td>
+<td style="text-align: right;"><strong>0.1537</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1.0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;"><strong>0.2579</strong></td>
+<td style="text-align: right;"><strong>+0.0749</strong></td>
+<td style="text-align: right;"><strong>0.4231</strong></td>
+<td style="text-align: right;">1.1181</td>
+<td style="text-align: right;">1.1003</td>
+<td style="text-align: right;">0.1374</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="experimental-setup.">Experimental setup.</h3>
+<p>We use a 176.8-second Obama commencement speech video at 852<span class="math inline">×</span>480 and 25 fps, super-resolved to 1704<span class="math inline">×</span>960 before processing. The video is segmented into 25 clips with aligned audio and per-segment ACP conditions. For each <span class="math inline"><em>λ</em><sub><em>e</em><em>m</em><em>o</em><em>t</em><em>i</em><em>o</em><em>n</em></sub> ∈ {0.0, 0.1, 0.2, 0.5, 1.0}</span>, we run the same TANGO-style gesture generation pipeline followed by LatentSync refinement. To avoid selection bias, all aggregate metrics in this ablation are computed on the 19 common segments that succeeded across all five <span class="math inline"><em>λ</em></span> values. Six long segments failed under some settings due to GPU memory constraints, and are excluded from the common-subset comparison.</p>
+<h3 id="energy-alignment-error.">Energy Alignment Error.</h3>
+<p>Because the proposed term explicitly matches target affective energy and selected motion energy, we introduce Energy Alignment Error (EAE) as a diagnostic metric: <span class="math inline">$\mathrm{EAE}=\frac{1}{T}\sum_{t=1}^{T}|E_{\mathrm{target}}(t)-E_{\mathrm{node}}(t)|$</span>. A lower EAE indicates better agreement with the target affective energy. Since EAE is directly tied to the search objective, we also report jerk, boundary jerk, and BeatAlign to verify that improved energy alignment does not come at the cost of motion smoothness or audio-gesture synchronization.</p>
+<p>Table <a href="#tab:lambda_sweep" data-reference-type="ref" data-reference="tab:lambda_sweep">[tab:lambda_sweep]</a> shows that EAE generally decreases as <span class="math inline"><em>λ</em><sub><em>e</em><em>m</em><em>o</em><em>t</em><em>i</em><em>o</em><em>n</em></sub></span> increases, from 0.2892 at <span class="math inline"><em>λ</em> = 0</span> to 0.2579 at <span class="math inline"><em>λ</em> = 1.0</span>. This confirms that the proposed affective cost drives the selected motion trajectory closer to the ACP-derived target energy. However, the lowest EAE does not necessarily produce the best overall motion: <span class="math inline"><em>λ</em> = 1.0</span> increases jerk and reduces BeatAlign compared with <span class="math inline"><em>λ</em> = 0.5</span>, indicating that an overly strong energy constraint can interfere with temporal alignment. We therefore use <span class="math inline"><em>λ</em> = 0.5</span> as the recommended operating point in this evaluation, because it improves EAE while achieving the best BeatAlign and lowest boundary jerk.</p>
+<p>Table <a href="#tab:main_lambda_ablation" data-reference-type="ref" data-reference="tab:main_lambda_ablation">[tab:main_lambda_ablation]</a> summarizes the key effect of the emotion term. Compared with the no-emotion baseline, <span class="math inline"><em>λ</em> = 0.5</span> reduces EAE by 7.1%, reduces systematic directional bias, improves boundary smoothness by 3.6%, and increases BeatAlign by 21.3%. The overall jerk increases only modestly by 2.4%, suggesting an acceptable trade-off between affective control and motion smoothness.</p>
+<p>Table <a href="#tab:intensity_eae" data-reference-type="ref" data-reference="tab:intensity_eae">[tab:intensity_eae]</a> shows that the EAE reduction is strongest for high-intensity segments. These segments are initially under-energized relative to the ACP target, and the emotion cost most effectively corrects this mismatch. Low-intensity segments show only marginal EAE reduction, indicating that they are already close to the target energy and receive limited benefit from stronger emotion weighting. This intensity-dependent behavior supports the intended role of <span class="math inline"><em>λ</em><sub><em>e</em><em>m</em><em>o</em><em>t</em><em>i</em><em>o</em><em>n</em></sub></span>: it acts as an adaptive affective control term in the graph search, rather than a uniform motion amplifier.</p>
+<h3 id="qualitative-comparison.">Qualitative comparison.</h3>
+<p>Side-by-side videos compare all five <span class="math inline"><em>λ</em></span> settings on representative joy, fear, and neutral segments. In high-intensity examples, the no-emotion baseline often selects calm or weak gestures, while moderate emotion conditioning retrieves more expressive and semantically appropriate hand movements. In neutral examples, stronger emotion conditioning discourages unnecessary large gestures. These visual comparisons support the quantitative finding that the affective cost modulates motion selection according to the target energy.</p>
+<p>Figure <a href="#fig:lambda-emotion-comparison" data-reference-type="ref" data-reference="fig:lambda-emotion-comparison">[fig:lambda-emotion-comparison]</a> further visualizes the same segment across all five <span class="math inline"><em>λ</em></span> values through consecutive frames. At <span class="math inline"><em>λ</em> = 0</span>, the digital human adopts conservative poses with limited gesture amplitude. As <span class="math inline"><em>λ</em></span> increases, gesture expressiveness grows progressively; <span class="math inline"><em>λ</em> = 0.5</span> achieves a favorable balance between motion richness and naturalness; at <span class="math inline"><em>λ</em> = 1.0</span>, some frames exhibit overly exaggerated arm movements, consistent with the quantitative drop in BeatAlign.</p>
+<div class="report-figure">
+<p><img src="assets/figures/lambda-emotion.webp" style="width:100.0%" alt="image" /></p>
+</div>
+<h3 id="limitations-of-the-ablation.">Limitations of the ablation.</h3>
+<p>This ablation is conducted on a single speaker and speech style. The emotion condition is broadcast at the segment level, so intra-segment affective variation is not fully modeled. Finally, EAE is a diagnostic metric tied to the graph-search objective; future work should complement it with larger-scale user studies for the generated comparison videos.</p>
+<h1 id="applications-and-discussions">Applications and Discussions</h1>
+<p>TalkSummary advances long-form video compression from simple information removal to generative condensation with joint semantic and affective preservation. Since the output retains core content, speaking rhythm, and emotional trajectories, the framework is applicable to both human-facing consumption and machine-oriented data preparation.</p>
+<p><strong>Human-Centric Information Consumption.</strong> For human-centric information consumption, TalkSummary can transform long speeches, interviews, and meetings into shorter yet expressive videos. This allows viewers to quickly understand the main ideas with reduced cognitive burden while still perceiving the original speaker’s affective tone.</p>
+<p><strong>High-Quality Data Generation for Machine Learning.</strong> For high-quality data generation in machine learning, TalkSummary can act as a multimodal data curation and reorganization tool. By filtering redundant pauses, low-density segments, and weakly relevant motion frames, it provides downstream models with more compact semantic-affective training samples.</p>
+<p>In addition, although this paper focuses on single-speaker talking-head videos, the method has the potential to extend to multi-person conversations. With speaker diarization, turn-level affective tracking, and identity-aware rendering, the same framework can further support interviews, panel discussions, and online meetings.</p>
+<p>Currently, the system presents two primary limitations. First, the pipeline utilizes several independent pretrained models. This leads to relatively prolonged processing times and the burden of managing many separate weights. Thus, it is not yet a fully unified and lightweight solution. Second, our weak-label data construction process currently suits videos where the speaker faces the camera directly, shot changes are infrequent, and the background remains relatively stable. Scenarios involving frequent cuts, large camera motion, or severe occlusion still require richer data sets along with more robust modeling.</p>
+<p><strong>Future Work.</strong> We will focus on improving efficiency and generalization, including distilling the multi-stage system into a more compact unified model, expanding the weak-label dataset to broader scenarios, and strengthening identity and speaker control in multi-person conversations. Overall, TalkSummary shows that, with explicit modeling of affective continuity, condensed videos can remain semantically concise, naturally expressive, and temporally coherent.</p>
+</div>
+</main>
 </body>
 </html>
