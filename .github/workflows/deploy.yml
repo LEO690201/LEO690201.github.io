@@ -27,6 +27,8 @@ jobs:
           mkdir -p _site
           cp index.html _site/
           cp -r assets publications projects cv GaussTrace SCLR talksummary _site/
+          cat .media/GaussTrace/comparison.part-* > _site/GaussTrace/comparison.mp4
+          echo "c35927be1b6c7ade968dc601d0becdea6c32ead86584d9502da5a49dd6140761  _site/GaussTrace/comparison.mp4" | sha256sum -c -
           mkdir -p _site/SpaceNAV-Agent
           cp SpaceNAV-Agent/{index.html,demo.mp4,*.webp} _site/SpaceNAV-Agent/
       - name: Setup Pages
