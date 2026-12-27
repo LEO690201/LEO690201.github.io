@@ -9,11 +9,39 @@
   <style>
     body{padding-top:56px}.project-card{max-width:900px;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:1.5rem;align-items:start;color:inherit;background:var(--global-card-bg-color);border:1px solid var(--global-divider-color);padding:1rem;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}.project-card:hover{color:inherit;text-decoration:none;transform:translateY(-3px);box-shadow:0 6px 20px rgba(47,38,31,.15)}.project-card>a{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;overflow:hidden}.project-card img{width:100%;height:100%;object-fit:contain;display:block}.project-card>div{min-width:0;padding-right:.5rem}.project-card h2{margin-top:0;font-size:1.25rem;line-height:1.35}.project-card h2 a{color:var(--global-text-color)}.project-card .meta{color:var(--global-text-color-light)}.project-card .project-link{display:inline-block;margin-top:.65rem;color:var(--global-theme-color);font-weight:600}.nav-tool{border:0;background:transparent;color:var(--global-text-color);padding:.5rem 0 .5rem .75rem;cursor:pointer}.navbar-light .navbar-nav .nav-link.active{color:var(--global-theme-color)!important}html[data-theme="dark"] .navbar-light .navbar-nav .nav-link,html[data-theme="dark"] .nav-tool,html[data-theme="dark"] .navbar-brand,html[data-theme="dark"] .post-title,html[data-theme="dark"] .post-description{color:var(--global-text-color)!important}html[data-theme="dark"] .navbar-light .navbar-nav .nav-link.active{color:var(--global-theme-color)!important}.navbar .navbar-nav .nav-link{font-weight:400}.navbar .navbar-nav .nav-link.active{font-weight:bolder!important}.navbar-toggler{display:none;border:1px solid var(--global-divider-color);background:transparent;padding:.35rem .55rem;margin-left:auto;cursor:pointer}.navbar-toggler .icon-bar{display:block;width:22px;height:2px;background:var(--global-text-color);margin:4px 0}.navbar-collapse.show{display:block!important}@media(max-width:700px){.project-card{display:block}.project-card>a{margin-bottom:1rem}.project-card img{width:100%;height:100%;object-fit:contain}}@media(max-width:575px){.navbar .container{display:flex;flex-wrap:wrap;align-items:center}.navbar-toggler{display:block}.navbar-collapse{display:none!important;flex-basis:100%;width:100%}.navbar-collapse.show{display:block!important}.navbar-nav{flex-direction:column;align-items:flex-end;padding:.5rem 0}.navbar-nav .nav-link,.navbar-nav .nav-tool{display:block;padding:.35rem 0}.navbar{background:var(--global-bg-color);z-index:1030}}@media(min-width:576px){.navbar-collapse{display:flex!important}}
   .project-card + .project-card{margin-top:1.5rem}
+  .slide-preview{display:block;width:100%;height:auto}
+  @media(max-width:700px){.slide-preview{margin-bottom:1rem}}
   </style>
 </head>
 <body class="fixed-top-nav">
   <nav class="navbar navbar-light navbar-expand-sm fixed-top"><div class="container"><a class="navbar-brand title font-weight-lighter" href="../index.html">Guangli Hu</a><button class="navbar-toggler collapsed" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button><div class="collapse navbar-collapse text-right" id="navbarNav"><div class="navbar-nav ml-auto"><a class="nav-link" href="../index.html">about</a><a class="nav-link" href="../publications/index.html">publications</a><a class="nav-link active" href="index.html">projects</a><a class="nav-link" href="../cv/index.html">cv</a><button class="nav-tool" type="button" onclick="openSiteSearch()">ctrl k <i class="ti ti-search"></i></button><button class="nav-tool" id="theme-toggle" type="button"><i class="ti ti-sun-moon"></i></button></div></div></div></nav>
   <main class="container mt-5"><div class="post"><header class="post-header"><h1 class="post-title">projects</h1><p class="post-description">Side projects, prototypes, and technical reports.</p></header><article>
+    <div class="project-card">
+      <svg class="slide-preview" viewBox="0 0 400 225" role="img" aria-label="A chart from a lecture slide appears alongside text in study notes">
+        <rect width="400" height="225" fill="#e5edf7"/>
+        <g fill="white" stroke="#a1b5d0" stroke-width="1.5">
+          <rect x="24" y="66" width="144" height="105" rx="6"/>
+          <rect x="32" y="58" width="144" height="105" rx="6"/>
+          <rect x="239" y="29" width="130" height="167" rx="6"/>
+        </g>
+        <g fill="none" stroke-linecap="round" stroke-width="5">
+          <path stroke="#244472" d="M48 77h70 M255 49h64"/>
+          <path stroke="#adc0da" d="M111 101h48 M111 113h39 M111 125h43 M255 65h96 M255 77h78 M255 153h96 M255 165h80 M255 177h92"/>
+          <path stroke="#3866ab" d="M190 112h34m-11-11 11 11-11 11"/>
+        </g>
+        <g id="lecture-chart">
+          <rect x="48" y="124" width="12" height="20" fill="#88aada"/>
+          <rect x="65" y="112" width="12" height="32" fill="#4672b1"/>
+          <rect x="82" y="94" width="12" height="50" fill="#db7449"/>
+        </g>
+        <use href="#lecture-chart" x="232" y="-6"/>
+      </svg>
+      <div>
+        <h2><strong>SlideNote</strong>: Turning Lecture Slides into Traceable Study Notes</h2>
+        <p class="meta">Excellence Award in the USTC of China's 2026 “107” Cup Development Competition (2026.9)</p>
+        <a class="project-link" href="https://github.com/Cat-blizzard/SlideNote">Code</a>
+      </div>
+    </div>
     <div class="project-card">
       <a style="background:#0c2038" href="../SpaceNAV-Agent/index.html"><img src="../SpaceNAV-Agent/logo.webp" alt="SpaceNAV-Agent logo" decoding="async"></a>
       <div>
