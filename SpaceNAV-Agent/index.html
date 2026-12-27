@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceNAV-Agent | Guangli Hu and Duo Liu</title>
+<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+body{background:white;color:#20232a;padding:0;font-size:1.06rem;line-height:1.72}
+main{width:min(94%,1100px);margin:0 auto 5rem}
+header{text-align:center;margin:clamp(2rem,5vw,4rem) auto 1.6rem}
+h1{font-size:clamp(1.85rem,4.25vw,3.1rem);line-height:1.18;font-weight:400;text-wrap:balance}
+.authors{font-size:clamp(1.2rem,2vw,1.5rem);margin:1rem auto .2rem}
+a{color:#b45436}a:hover{color:#85371e}
+header small span{display:inline-block;margin:0 .2em}header small{display:block;font-size:1rem;color:#525860}
+.award{font-weight:600;color:#bb5025;margin:.65rem 0}
+video{display:block;width:100%;aspect-ratio:1818/994;background:#081522;border-radius:8px}
+article{max-width:920px;margin:2rem auto}
+h2{font-size:1.7rem;margin:2.5rem 0 1rem}h3{font-size:1.25rem;margin:1.6rem 0 .6rem}
+.abstract{padding:1.3rem 1.5rem 0;background:#fffaf7;border:1px solid #ead8ce;border-left:4px solid #d97757;border-radius:8px}
+.abstract h2{margin:0 0 .55rem;font-size:1.45rem}
+figure{margin:1.8rem 0}img{width:100%;height:auto;border-radius:6px}
+figcaption{text-align:center;color:#555f6a;font-size:.94rem;margin-top:.6rem}
+table{font-size:1rem;margin:1rem 0;width:100%}th,td{padding:.7rem;border-bottom:1px solid #e1e5eb;vertical-align:top}th{background:#f2f6f9}
+li{margin-bottom:.55rem}:target{background:#fff4dc;scroll-margin-top:2rem}
+@media(max-width:600px){article{width:96%}.abstract{padding:1rem 1rem 0}th,td{padding:.45rem}header small{font-size:.91rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><strong>SpaceNAV-Agent</strong>: Interactive Navigation and Spatial Question Answering in 3D Gaussian Scenes</h1>
+<p class="authors"><a href="../index.html">Guangli Hu</a><sup>1</sup> &nbsp; <a href="https://cat-blizzard.github.io/">Duo Liu</a><sup>2</sup></p>
+<small><span><sup>1</sup> University of Science and Technology of China</span> <span><sup>2</sup> Harbin Institute of Technology</span></small>
+<p class="award">2026 Manycore Tech Spatial Intelligence Hackathon · First Place 🥇</p>
+</header>
+<video controls playsinline preload="none" poster="overview.webp" aria-label="SpaceNAV-Agent indoor navigation demonstration">
+<source src="demo.mp4" type="video/mp4">
+<a href="demo.mp4">Watch the demonstration</a>
+</video>
+<article>
+<section class="abstract">
+<h2>Abstract</h2>
+<p>In a photorealistic apartment, a visitor can see a curtain across the room. To guide the visitor there, a system must locate the curtain, find a nearby spot to stand and plan a route around furniture. SpaceNAV-Agent connects a 3D Gaussian rendering of the room to a navigation mesh and a set of named destinations. The browser supports keyboard exploration, point-and-click navigation, hand-drawn routes and natural-language requests. We demonstrate these interactions in one apartment and trace a predicted curtain from a 3D object proposal to a reachable destination. The interface keeps the prediction visible as an unconfirmed label throughout the interaction.</p>
+</section>
+<h2>1. Connecting the view to the floor plan</h2>
+<p>We used the Aholo API to generate indoor assets from a floor plan. We aligned the scale and orientation of the scene and its navigation mesh before the demonstration. Preparing the scene offline kept remote generation and download times out of the interactive session.</p>
+<p>In Habitat-GS <a href="#ref3">[3]</a>, 3D Gaussian Splatting <a href="#ref1">[1]</a> provides the camera view. Habitat’s pathfinder <a href="#ref2">[2]</a> supplies the walkable surface. The server projects this surface onto the blue map in <a href="#fig1">Figure 1</a>. It uses the same map bounds to project the camera position and to convert a click back into a location in the apartment. A turn in the room rotates the heading marker on the map.</p>
+<figure id="fig1">
+<a href="overview.webp"><img src="overview.webp" width="1920" height="1049" loading="lazy" alt="Blue walkable area with an orange route beside a first-person view of the living room"></a>
+<figcaption>Figure 1. A click on the map sets a destination. The orange path and camera view track the same walk through the apartment.</figcaption>
+</figure>
+<p>The server serializes rendering and simulation requests so that they share a consistent scene state. During a drag, the browser requests lower-quality preview frames. Rapid turns can still expose delays as the server renders and transfers each new view.</p>
+<h2>2. Preserving the route a visitor draws</h2>
+<p>Two visitors can choose the same destination and want different walks. One may want the shortest route to the window. The other may want to pass the sofa on the way. The browser distinguishes these intentions by keeping different parts of the input.</p>
+<table>
+<thead><tr><th scope="col">Input</th><th scope="col">What the planner receives</th><th scope="col">At an obstacle</th></tr></thead>
+<tbody>
+<tr><td>WASD</td><td>A short step relative to the camera heading.</td><td>The step shortens or stops at the walkable boundary.</td></tr>
+<tr><td>Map click</td><td>One destination snapped to the mesh.</td><td>The planner finds the shortest reachable path.</td></tr>
+<tr><td>Drawn path</td><td>Ordered waypoints starting at the current position.</td><td>Each segment can detour locally. An unreachable segment stops the walk.</td></tr>
+</tbody>
+</table>
+<p>For a drawn route, we require the stroke to start near the green position marker. We interpolate points at regular pixel intervals, transform them into world coordinates and plan between consecutive points. We join the resulting paths without repeating their shared endpoints. This preserves intermediate stops even when a direct path to the final point would skip them.</p>
+<figure id="fig2">
+<a href="route.webp"><img src="route.webp" width="1920" height="1041" loading="lazy" alt="A curved route through the mapped apartment with a view toward the dining area"></a>
+<figcaption>Figure 2. The planner follows the stroke in order, correcting individual segments against the walkable surface.</figcaption>
+</figure>
+<h3>Showing why a route changes</h3>
+<p>A walking avatar retains its local skeletal motion while its position and heading follow the mesh. A capsule around the avatar moves with it. Before a movement or path query, the simulator updates the avatar pose and the capsule together. The map shows the collision proxy in orange so a visitor can compare a detour with the avatar’s position in the third-person view.</p>
+<h2>3. From a question to a destination</h2>
+<h3>Finding a candidate in the scene</h3>
+<p>We recover point colors from the Gaussian representation, discard low-opacity points and rotate the cloud from Habitat’s vertical-axis convention to the one used by SpatialLM <a href="#ref4">[4]</a>. After voxel downsampling, we sample 30,000 points with a fixed seed. SpatialLM predicts object categories and 3D bounding boxes. We transform each proposed center back into the apartment and project it onto the navigation mesh.</p>
+<p>The model produced several overlapping curtain proposals. We retained one candidate for the demonstration. Snapping its location to the floor lets the planner find a place to stand. The object at that location still needs a human to confirm its identity.</p>
+<h3>Answering “Where is the curtain?”</h3>
+<p>The assistant receives the visitor’s pose and a list of available points of interest. Each entry includes a name, aliases, a description, its location and the distance from the visitor. When asked <span lang="zh">“窗帘在哪里？”</span> (“Where is the curtain?”), the assistant describes the candidate and explains that SpatialLM predicted the label.</p>
+<p>The follow-up <span lang="zh">“带我去窗帘”</span> (“Take me to the curtain”) requests movement. The assistant can select an existing destination. The server checks that selection against the current list before passing it to the same planner used for map clicks. If the destination is unknown, the browser displays the reply and stays in place.</p>
+<figure id="fig3">
+<a href="assistant.webp"><img src="assistant.webp" width="1920" height="1055" loading="lazy" alt="Chinese chat interface below the synchronized map and room view"></a>
+<figcaption>Figure 3. The assistant uses the predicted curtain as a named destination. The navigation mesh determines how to approach it.</figcaption>
+</figure>
+<h2>4. Functional evaluation and limitations</h2>
+<p>We performed ten functional checks in the prepared apartment. These covered scene loading, camera rotation, keyboard movement, point navigation, drawn routes, avatar views, single-avatar avoidance, point-cloud export, object placement and navigation through dialogue. The demonstration completed all ten checks. The curtain’s semantic label remains unverified.</p>
+<p>The checks establish that the components work together in this scene. They give no estimate of object recognition accuracy or navigation success in unfamiliar apartments. A broader evaluation would require manually verified targets across multiple scenes, with success rate and success weighted by path length reported separately. Comparing drawn and executed routes would also measure how well the planner preserves a visitor’s chosen detours.</p>
+<p>The current planner handles one moving avatar. Crowded rooms would require motion prediction and coordination among people. For object grounding, the next steps are to merge overlapping proposals and compare them against multiple views before offering a destination to the visitor.</p>
+<h2>Contributions</h2>
+<p><strong>Guangli Hu</strong> integrated asset generation and Habitat-GS, built the navigation service and path planning system, and implemented avatar control and deployment. <strong>Duo Liu</strong> designed the semantic and interaction workflow, developed the SpatialLM destination pipeline and assistant interface, and contributed to testing and the presentation.</p>
+<h2>References</h2>
+<ol>
+<li id="ref1">Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler and George Drettakis. <em>3D Gaussian Splatting for Real-Time Radiance Field Rendering.</em> ACM Transactions on Graphics, 42(4), 2023.</li>
+<li id="ref2">Manolis Savva et al. <em>Habitat: A Platform for Embodied AI Research.</em> ICCV, 2019.</li>
+<li id="ref3">ZJU3DV. <a href="https://github.com/zju3dv/habitat-gs">Habitat-GS: A High-Fidelity Navigation Simulator with Dynamic Gaussian Splatting.</a></li>
+<li id="ref4">Manycore Research. <a href="https://github.com/manycore-research/SpatialLM">SpatialLM: Large Language Model for 3D Spatial Understanding.</a></li>
+</ol>
+</article>
+</main>
+</body>
+</html>

@@ -27,6 +27,8 @@ jobs:
           mkdir -p _site
           cp index.html _site/
           cp -r assets publications projects cv GaussTrace SCLR talksummary _site/
+          mkdir -p _site/SpaceNAV-Agent
+          cp SpaceNAV-Agent/{index.html,demo.mp4,*.webp} _site/SpaceNAV-Agent/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
