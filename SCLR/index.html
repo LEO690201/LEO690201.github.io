@@ -11,11 +11,22 @@
     .demos{margin:0 auto 4rem}
     .demos video{display:block;width:100%;height:auto;aspect-ratio:54/19}
     .demos figcaption{text-align:center;margin:1.25rem auto;color:#515151;font-size:1.05rem}
-    .scenes{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;max-width:920px;margin:auto}
-    .scenes a{display:grid;place-items:center;text-align:center;min-height:44px;padding:.45rem .25rem;border:1px solid #dfd7d2;border-radius:5px;color:#48372e}
-    .scenes a:hover,.scenes a:focus-visible{border-color:#b85f43;color:#a04c32;text-decoration:none}
-    .scenes a[aria-current]{border-color:#c46241;background:#fff2eb;color:#9b4125;font-weight:bold}
-    @media(max-width:760px){.scenes{grid-template-columns:repeat(2,1fr)}}
+    .scenes{
+      display:flex;max-width:800px;margin:0 auto 1.5rem;
+      border-bottom:1px solid #e6ded9;font-size:clamp(.875rem,2.6vw,1.2rem)
+    }
+    .scenes a{
+      flex:1 0 auto;position:relative;text-align:center;white-space:nowrap;
+      line-height:1.3;padding:.8em 0;min-height:44px;color:#595554;text-decoration:none
+    }
+    .scenes a::after{
+      content:"";position:absolute;inset:auto 10% -1px;height:3px;
+      border-radius:2px;background:#d97757;transform:scaleX(0);transition:transform .18s ease
+    }
+    .scenes a:hover,.scenes a:focus-visible,.scenes a[aria-current]{color:#ad4c2c}
+    .scenes a[aria-current]::after{transform:scaleX(1)}
+    @media(max-width:480px){.scenes{font-size:clamp(.76rem,3.75vw,1rem);margin-bottom:1rem}}
+    @media(prefers-reduced-motion:reduce){.scenes a::after{transition:none}}
   </style>
 <link rel="stylesheet" href="../assets/css/project-type.css">
 </head>
@@ -29,6 +40,13 @@
 <section class="copy"><h2>Results</h2><p>On an NVIDIA A100, SCLR accelerates OmniX inference while reducing peak memory. Across the DriveTrack, PStudio, and ADT subsets of TAPVid-3D, it maintains tracking quality while reducing memory by about half and achieving over 6× speedup. The temporal-anchor reconstruction also transfers to 4RC and Any4D under their model-specific protocols.</p></section>
 
 <figure class="demos">
+  <nav class="scenes" aria-label="Select a DAVIS scene">
+    <a href="videos/bear.mp4" data-speed="6.76" aria-current="true">Bear</a>
+    <a href="videos/car-shadow.mp4" data-speed="6.79">Car Shadow</a>
+    <a href="videos/dance-twirl.mp4" data-speed="6.80">Dance Twirl</a>
+    <a href="videos/dog.mp4" data-speed="6.79">Dog</a>
+    <a href="videos/horsejump-high.mp4" data-speed="6.79">Horse Jump</a>
+  </nav>
   <video id="comparison" src="videos/bear.mp4" poster="videos/bear.webp" width="1512" height="532"
          controls muted loop playsinline preload="none" aria-label="OmniX and SCLR trajectory comparison" aria-describedby="scene-caption">
     <a href="videos/bear.mp4">Watch the Bear comparison</a>
@@ -38,18 +56,6 @@
     OmniX (left) evaluates all 48 time steps. SCLR (right) uses five temporal anchors.
     <a id="video-fallback" hidden>Open video directly</a>
   </figcaption>
-  <nav class="scenes" aria-label="Select a DAVIS scene">
-    <a href="videos/bear.mp4" data-speed="6.76" aria-current="true">Bear</a>
-    <a href="videos/rollerblade.mp4" data-speed="6.79">Rollerblade</a>
-    <a href="videos/blackswan.mp4" data-speed="6.80">Black Swan</a>
-    <a href="videos/car-shadow.mp4" data-speed="6.79">Car Shadow</a>
-    <a href="videos/dog.mp4" data-speed="6.79">Dog</a>
-    <a href="videos/camel.mp4" data-speed="6.78">Camel</a>
-    <a href="videos/dance-twirl.mp4" data-speed="6.80">Dance Twirl</a>
-    <a href="videos/horsejump-high.mp4" data-speed="6.79">Horse Jump High</a>
-    <a href="videos/motocross-jump.mp4" data-speed="6.79">Motocross Jump</a>
-    <a href="videos/parkour.mp4" data-speed="6.79">Parkour</a>
-  </nav>
 </figure>
 </main>
 <script>
