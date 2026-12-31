@@ -35,6 +35,24 @@ thead{background:#f5f3f0}
 tbody tr:last-child,#results tbody tr:nth-child(2){background:#fff4ed;font-weight:600}
 #ablation td:nth-child(2){text-align:right}
 @media(max-width:600px){section{font-size:1rem}th,td{padding:.4rem .55rem}.hero{padding-bottom:1rem}}
+    .scenes{
+      display:flex;max-width:800px;margin:0 auto 1.5rem;
+      border-bottom:1px solid #e6ded9;font-size:clamp(.875rem,2.6vw,1.2rem)
+    }
+    .scenes a{
+      flex:1 0 auto;position:relative;text-align:center;white-space:nowrap;
+      line-height:1.3;padding:.8em 0;min-height:44px;color:#595554;text-decoration:none
+    }
+    .scenes a::after{
+      content:"";position:absolute;inset:auto 10% -1px;height:3px;
+      border-radius:2px;background:#d97757;transform:scaleX(0);transition:transform .18s ease
+    }
+    .scenes a:hover,.scenes a:focus-visible,.scenes a[aria-current]{color:#ad4c2c}
+    .scenes a[aria-current]::after{transform:scaleX(1)}
+    @media(max-width:480px){.scenes{font-size:clamp(.72rem,3.4vw,.97rem);margin-bottom:1rem}}
+    @media(prefers-reduced-motion:reduce){.scenes a::after{transition:none}}
+    .demos{max-width:800px;margin:0 auto 2.5rem}
+    .demos video{display:block;width:100%;height:auto;aspect-ratio:1008/890}
 </style>
 </head>
 <body>
@@ -47,9 +65,25 @@ tbody tr:last-child,#results tbody tr:nth-child(2){background:#fff4ed;font-weigh
   <p class="venue">arXiv 2027</p>
   <div class="actions"><span aria-disabled="true">Paper</span><a href="https://github.com/LEO690201/PGeoLoop" target="_blank" rel="noopener">Code</a></div>
 </header>
-<figure>
-  <a href="teaser.webp"><img src="teaser.webp" alt="Relative 3D point errors overlaid on bathroom and living room images" loading="eager" decoding="async"></a>
-  <figcaption>Each triplet shows DéjàView, PGeoLoop, and the reduction in relative 3D point error after 16 refinement steps.</figcaption>
+<figure class="demos">
+  <nav class="scenes" aria-label="Select a scan">
+    <a href="videos/scan0.mp4" aria-current="true">Scan 0</a>
+    <a href="videos/scan1.mp4">Scan 1</a>
+    <a href="videos/scan2.mp4">Scan 2</a>
+    <a href="videos/scan3.mp4">Scan 3</a>
+    <a href="videos/scan4.mp4">Scan 4</a>
+    <a href="videos/scan5.mp4">Scan 5</a>
+    <a href="videos/scan11.mp4">Scan 11</a>
+  </nav>
+  <video id="comparison" width="1008" height="890" controls muted loop playsinline preload="none"
+         poster="videos/scan0.webp" src="videos/scan0.mp4" aria-label="Scan 0 reconstruction comparison" aria-describedby="scene-caption">
+    <a href="videos/scan0.mp4">Watch the Scan 0 comparison</a>
+  </video>
+  <figcaption id="scene-caption">
+    Top: DéjàView (left) and PGeoLoop (right). Bottom: DéjàView’s relative point error and the change in error with PGeoLoop.
+    In the lower right, blue indicates lower error with PGeoLoop and red indicates higher error.
+    <a id="video-fallback" hidden>Open video directly</a>
+  </figcaption>
 </figure>
 <section>
 <h2>Abstract</h2>
@@ -102,5 +136,26 @@ tbody tr:last-child,#results tbody tr:nth-child(2){background:#fff4ed;font-weigh
 </figure>
 </section>
 </main>
+<script>
+  const player = document.querySelector('#comparison');
+  const scenes = document.querySelector('.scenes');
+  const fallback = document.querySelector('#video-fallback');
+  player.addEventListener('error', () => {
+    fallback.href = player.src;
+    fallback.hidden = false;
+  });
+  scenes.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    scenes.querySelector('[aria-current]').removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'true');
+    player.setAttribute('aria-label', link.textContent + ' reconstruction comparison');
+    player.removeAttribute('poster');
+    fallback.hidden = true;
+    player.src = link.href;
+    player.play().catch(() => {}); // Native controls remain available if playback is blocked.
+  });
+</script>
 </body>
 </html>
