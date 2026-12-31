@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PGeoLoop: A Progressive Framework for Global to Local Geometric Refinement in Loop Transformers | Guangli Hu</title>
+<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/project-type.css">
+<style>
+body{background:white;color:#171717;padding:0 0 4rem}
+.container{max-width:1100px}
+.hero{text-align:center;padding:clamp(2rem,6vw,5rem) 0 2rem}
+.hero h1{font-size:clamp(1.85rem,4.5vw,3.2rem);font-weight:400;line-height:1.2;text-wrap:balance}
+.authors{font-size:clamp(1.2rem,2vw,1.5rem);margin:1rem 0 .45rem}
+.authors a{white-space:nowrap}
+.authors a,.actions a{color:#b85f43}
+.affiliations span{display:inline-block;margin:0 .5rem}
+.equal,figcaption{color:#606060;font-size:.96rem}
+.venue{color:#cd613e;font-weight:700;font-size:1.15rem;margin:.9rem 0}
+.actions>*{display:inline-block;margin:.25rem .3rem;padding:.5rem 1rem;border:1px solid #d97757;border-radius:4px}
+.actions a:hover{text-decoration:none;background:#b85f43;color:white}
+.actions span{color:#777;border-color:#bbb;cursor:default}
+figure{margin:1rem auto 2.5rem;text-align:center}
+figure img{width:100%;height:auto;cursor:zoom-in}
+figcaption{margin:.75rem auto;max-width:900px;line-height:1.45}
+section{max-width:920px;margin:2.5rem auto;font-size:1.08rem;line-height:1.65}
+h2{font-size:1.85rem;margin-bottom:1rem}
+.table-wrap{overflow-x:auto;margin:1.6rem 0}
+table{width:100%;font-variant-numeric:tabular-nums;font-size:1rem}
+caption{caption-side:top;color:#444;padding:.4rem 0}
+th,td{padding:.55rem .75rem;text-align:right;white-space:nowrap;border-bottom:1px solid #dedad6}
+th:first-child,td:nth-child(2){text-align:left}
+thead{background:#f5f3f0}
+tbody tr:last-child,#results tbody tr:nth-child(2){background:#fff4ed;font-weight:600}
+#ablation td:nth-child(2){text-align:right}
+@media(max-width:600px){section{font-size:1rem}th,td{padding:.4rem .55rem}.hero{padding-bottom:1rem}}
+</style>
+</head>
+<body>
+<main class="container">
+<header class="hero">
+  <h1><strong>PGeoLoop</strong>: A Progressive Framework for Global to Local Geometric Refinement in Loop Transformers</h1>
+  <p class="authors"><a href="../index.html"><strong>Guangli Hu</strong></a><sup>1,*</sup>, <a href="https://yayun-xiao.github.io/">Yayun Xiao</a><sup>1,*</sup>, <a href="https://cat-blizzard.github.io/">Duo Liu</a><sup>2</sup></p>
+  <div class="affiliations"><span><sup>1</sup> University of Science and Technology of China</span> <span><sup>2</sup> Harbin Institute of Technology</span></div>
+  <div class="equal">* Equal contribution</div>
+  <p class="venue">arXiv 2027</p>
+  <div class="actions"><span aria-disabled="true">Paper</span><a href="https://github.com/LEO690201/PGeoLoop" target="_blank" rel="noopener">Code</a></div>
+</header>
+<figure>
+  <a href="teaser.webp"><img src="teaser.webp" alt="Relative 3D point errors overlaid on bathroom and living room images" loading="eager" decoding="async"></a>
+  <figcaption>Each triplet shows DéjàView, PGeoLoop, and the reduction in relative 3D point error after 16 refinement steps.</figcaption>
+</figure>
+<section>
+<h2>Abstract</h2>
+<p>Feed-forward 3D reconstruction models based on Loop Transformers repeatedly apply the same transformer block to per-view features within a single forward pass. Early cross-view alignment errors can persist across iterations, while mixing foreground and background features within a single patch can blur depth boundaries in the reconstruction. We present <strong>PGeoLoop</strong>, a progressive framework that improves cross-view alignment early in the loop and recovers local detail at decoding. <em>Early Geometric Adaptation</em> (EGA) applies low-rank updates to global attention only in the first three iterations. Within EGA, <em>Cross-View Geometric Aggregation</em> (CGA) adapts register queries and patch values to guide how registers aggregate information across views. <em>Fine-Grained Geometric Readout</em> (FGR) uses the final loop state to retrieve subpatch features from neighboring views and refine depth along object boundaries. Compared with the baseline, PGeoLoop improves camera pose accuracy and reduces 3D point error both overall and near depth boundaries.</p>
+</section>
+<section>
+<h2>Method</h2>
+<p><strong>Align views early.</strong> A loop transformer repeatedly updates the same scene representation. If two views disagree about where an object lies, later iterations can carry that error forward. PGeoLoop adjusts how register tokens gather information from image patches during the first three iterations. The remaining iterations use the original attention weights.</p>
+<p><strong>Recover detail at depth boundaries.</strong> A patch that straddles a doorway can contain both a nearby frame and a distant wall. At decoding time, PGeoLoop retrieves finer features from neighboring views to distinguish the two surfaces. The ray decoder still reads the final loop state directly.</p>
+</section>
+<figure>
+  <a href="PGeoLoop.webp"><img src="PGeoLoop.webp" alt="Shared transformer block with early geometric adaptation and fine-grained depth readout" loading="lazy" decoding="async"></a>
+  <figcaption>The green block changes global attention early in the loop. The blue block retrieves local features for the depth decoder.</figcaption>
+</figure>
+<section id="results">
+<h2>Results</h2>
+<p>At 16 steps, PGeoLoop raises the fraction of reconstructed points within 5 cm of ground truth from 64.02% to 67.52% on ScanNet++ iPhone and from 44.63% to 47.34% on ScanNet v2. Both comparisons use the same number of iterations as DéjàView.</p>
+<div class="table-wrap" role="region" aria-label="Reconstruction scores" tabindex="0">
+<table><caption>Reconstruction and pose accuracy at 16 refinement steps.</caption>
+<thead><tr><th scope="col">Dataset</th><th scope="col">Method</th><th scope="col"><i>E</i> ↓</th><th scope="col"><i>E</i><sub>b</sub> ↓</th><th scope="col"><i>H</i><sub>5</sub> (%) ↑</th><th scope="col">IR (%) ↑</th><th scope="col">AUC@3° ↑</th></tr></thead>
+<tbody><tr><th scope="row">ScanNet++ iPhone</th><td>DéjàView</td><td>.027390</td><td>.07975</td><td>64.02</td><td>84.28</td><td>.2769</td></tr>
+<tr><th scope="row">ScanNet++ iPhone</th><td>PGeoLoop</td><td>.025348</td><td>.07172</td><td>67.52</td><td>85.84</td><td>.3164</td></tr>
+<tr><th scope="row">ScanNet v2</th><td>DéjàView</td><td>.027261</td><td>.05990</td><td>44.63</td><td>80.10</td><td>.1334</td></tr>
+<tr><th scope="row">ScanNet v2</th><td>PGeoLoop</td><td>.024173</td><td>.05682</td><td>47.34</td><td>82.55</td><td>.1462</td></tr>
+</tbody></table></div>
+<p><i>E</i> measures mean relative 3D point error. <i>E</i><sub>b</sub> measures the same error within two pixels of depth boundaries. <i>H</i><sub>5</sub> counts points within 5 cm, and IR counts points with less than 3% relative error. AUC@3° measures camera pose accuracy.</p>
+</section>
+<figure>
+  <a href="main.webp"><img src="main.webp" alt="Point clouds reconstructed by seven methods on two indoor datasets" loading="lazy" decoding="async"></a>
+  <figcaption>ScanNet++ iPhone (top) and ScanNet v2 (bottom). Each row uses the same input views and rendering viewpoint across methods.</figcaption>
+</figure>
+<figure>
+  <a href="point_error_column.webp"><img src="point_error_column.webp" alt="Relative point error heatmaps for seven reconstruction methods" loading="lazy" decoding="async"></a>
+  <figcaption>Brighter colors indicate larger errors. Yellow marks errors of at least 50%, and white marks invalid reference depths.</figcaption>
+</figure>
+<section id="ablation">
+<h2>What changes at each stage?</h2>
+<p>Early adaptation improves pose AUC from 0.2635 to 0.3070. Fine-grained readout alone leaves pose AUC unchanged but reduces boundary error from 0.08050 to 0.07307. Combining the two gives the lowest boundary error in this comparison.</p>
+<div class="table-wrap" role="region" aria-label="Component ablation" tabindex="0">
+<table><caption>Component ablation on ScanNet++ iPhone at 12 refinement steps.</caption>
+<thead><tr><th scope="col">Configuration</th><th scope="col"><i>E</i> ↓</th><th scope="col"><i>E</i><sub>b</sub> ↓</th><th scope="col"><i>H</i><sub>5</sub> (%) ↑</th><th scope="col">AUC@3° ↑</th></tr></thead>
+<tbody><tr><th scope="row">DéjàView</th><td>.02801</td><td>.08050</td><td>61.77</td><td>.2635</td></tr>
+<tr><th scope="row">FGR only</th><td>.02652</td><td>.07307</td><td>63.99</td><td>.2635</td></tr>
+<tr><th scope="row">EGA + CGA</th><td>.02656</td><td>.07887</td><td>65.79</td><td>.3070</td></tr>
+<tr><th scope="row">PGeoLoop</th><td>.02544</td><td>.07187</td><td>66.98</td><td>.3070</td></tr>
+</tbody></table></div>
+<figure>
+  <a href="steps.webp"><img src="steps.webp" alt="Effect of the adaptation window and the number of loop steps on the 5 cm hit rate" loading="lazy" decoding="async"></a>
+  <figcaption>The first three steps give the highest hit rate among the tested adaptation windows (left). The other panels compare PGeoLoop with DéjàView at 12, 14, and 16 steps.</figcaption>
+</figure>
+</section>
+</main>
+</body>
+</html>
